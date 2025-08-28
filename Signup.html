@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatBot</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.production.min.js"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+
+      function SignupForm() {
+        return (
+          <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-100">
+            <form className="flex flex-col gap-4 mx-auto w-full max-w-md bg-white/90 rounded-xl shadow-lg p-8 border border-gray-100">
+              <h2 className="text-2xl font-bold text-center text-primary mb-4">Sign Up</h2>
+              <input type="text" placeholder="Username" className="border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/30 transition" />
+              <input type="email" placeholder="Email" className="border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/30 transition" />
+              <input type="password" placeholder="Password" className="border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/30 transition" />
+              <div className="flex gap-2 items-center justify-center mt-2">
+                <button type="submit" className="px-4 py-2 rounded-md border border-primary bg-primary/10 text-primary font-medium transition hover:bg-primary/20">Sign Up</button>
+                <button type="button" className="px-4 py-2 rounded-md border border-gray-400 bg-gray-100 text-gray-700 font-medium transition hover:bg-gray-200">Log In</button>
+              </div>
+            </form>
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<SignupForm />);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+This is a practice project for building a chatbot interface using React and Tailwind CSS. The project includes a shopping cart, user signup form, and a chat interface.

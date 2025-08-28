@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatBot</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.production.min.js"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+      function ChatInput() {
+        return (
+          <div className="flex gap-2 p-2 bg-white/80 rounded-lg shadow border border-gray-200">
+            <input type="text" className="flex-1 border border-gray-200 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary/30 transition" placeholder="Type your message..." />
+          </div>
+        );
+      }
+
+      function UserMessage({ Message, UserType }) {
+        return (
+          <div className={`flex gap-2 items-center p-3 rounded-lg shadow-sm border border-gray-100 bg-white/90 mb-2 ${UserType === 1 ? 'justify-end' : 'justify-start'}`}> 
+            {UserType == 2 && <img src="bot.png" className="w-6 h-6 rounded-full border border-gray-200" alt="Bot" />}
+            <p className="text-gray-800 text-base">{Message}</p>
+            {UserType == 1 && <img src="user.png" className="w-6 h-6 rounded-full border border-gray-200" alt="User" />}
+          </div>
+        );
+      }
+
+      function ChatApp() {
+        return (
+          <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-100">
+            <div className="w-full max-w-md bg-white/90 rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col gap-4">
+              <h1 className="text-3xl font-bold text-center text-primary mb-4">ChatBot</h1>
+              <div className="flex flex-col gap-2 mb-4">
+                <UserMessage Message="Hello " UserType={1} />
+                <UserMessage Message="Hello, how can I help you?" UserType={2} />
+              </div>
+              <ChatInput />
+            </div>
+          </div>
+        );
+      }
+      ReactDOM.createRoot(document.getElementById("root")).render(<ChatApp />);
+    </script>
+  </body>
+</html>

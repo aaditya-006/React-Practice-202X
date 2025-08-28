@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatBot</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.production.min.js"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+    <script type="module">
+      import shadcnUi from "https://cdn.jsdelivr.net/npm/shadcn-ui@0.9.5/+esm";
+    </script>
+
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+      function Product({ Name, price, discountPrice }) {
+        return (
+          <div className="rounded-lg border border-gray-200 bg-white/80 shadow-sm p-4 flex flex-col gap-2 w-full transition hover:shadow-md">
+            <p className="font-semibold text-lg text-gray-800 mb-1">{Name}</p>
+            {discountPrice && (
+              <p className="text-gray-400 line-through text-sm">₹{price}</p>
+            )}
+            <p className="font-bold text-base text-primary">₹{discountPrice || price}</p>
+            <button className="mt-2 px-3 py-1 rounded-md border border-primary bg-primary/10 text-primary font-medium transition hover:bg-primary/20">
+              Add to Cart
+            </button>
+          </div>
+        );
+      }
+
+      function App() {
+        return (
+          <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-100">
+            <div className="w-full max-w-md bg-white/90 rounded-xl shadow-lg p-6 border border-gray-100">
+              <h1 className="text-3xl font-bold text-center mb-6 text-primary">Shopping Cart</h1>
+              <div className="grid grid-cols-2 gap-4">
+                <Product Name="Cotton Sock 1" price={32} discountPrice={25} />
+                <Product Name="Cotton Sock 2" price={36} />
+                <Product Name="Cotton Sock 3" price={39} />
+                <Product Name="Cotton Sock 4" price={12} discountPrice={10} />
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>
