@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Counter App</title>
+  </head>
+  <body>
+    <div
+      id="root"
+      class="min-h-screen flex flex-col items-center justify-center"
+    ></div>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.production.min.js"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      function App() {
+        const [count, setCount] = React.useState(0);
+
+          function handleClick() {
+            console.log("Button Clicked");
+            setCount(count + 1);
+          }
+        function ButtonTrigger() {
+
+          return (
+            <>
+            <button
+              className="p-4 border border-gray-400 rounded-lg bg-white hover:bg-gray-50 transition"
+              onClick={handleClick}
+            >
+              Clicked {count} {count === 1 ? "time" : "times"}
+            </button>
+            </>
+          );
+        }
+        return (
+          <div className="flex flex-col gap-4 items-center">
+            <h1 className="text-2xl font-bold text-gray-800 mb-4">
+              Counter App
+            </h1>
+            <ButtonTrigger />
+            <ButtonTrigger />
+            <button 
+            className="p-4 border border-gray-400 rounded-lg bg-white hover:bg-gray-50 transition"
+            onClick={() => setCount(0)}
+            >
+            Reset
+            </button>
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>
